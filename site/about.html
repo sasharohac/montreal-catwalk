@@ -2,17 +2,25 @@
 <html lang="en">
 
 <!-- ============================================================
-     about.html = STRUCTURE of the "About this map" page: who the map is for,
-     why it matters, and how to use it. Looks come from style.css.
+     about.html = STRUCTURE of the "Author's note" page: a short, personal
+     note on why the map exists and who it is for. Looks come from style.css.
+     (The file is still called about.html so old links keep working.)
      ============================================================ -->
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About the Montréal CatWalk</title>
+  <title>Author's note · The Montréal CatWalk</title>
 
   <!-- Tab icon: the orange cat emoji, drawn in a tiny SVG image -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐈</text></svg>">
+
+  <!-- Instrument Serif: the same serif as the landing page title and badge,
+       used here for the page title and the closing line so the note feels
+       personal and matches the front page. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -23,24 +31,28 @@
     <nav class="site-nav" aria-label="Pages">
       <a href="map.html">Map</a>
       <a href="gallery.html">Gallery</a>
-      <a href="about.html" aria-current="page">About this map</a>
+      <a href="about.html" aria-current="page">Author's note</a>
     </nav>
   </header>
 
-  <main class="story about">
-    <h1>About this map</h1>
+  <main class="story about note">
+    <p class="eyebrow">Author's note</p>
+    <h1>Follow the cats, find the <em>quiet</em>.</h1>
 
-    <!-- Lede: why it matters, for this place -->
-    <p class="lede">Between the traffic and the noise, Montréal has hidden places where the non-human world takes over. This map leads you to them one cat at a time, through green alleys and gardens, with somewhere to drink and cool down when the city gets too hot!</p>
+    <p class="lede">I've lived in Montréal for four years, and in that time I've photographed hundreds of cats in my neighbourhood and beyond.</p>
 
-    <!-- Who this map is for -->
-    <h2>Who this map is for</h2>
-    <p>Montrealers who need a break from the noise and want a short nature walk close to home, no car or trip to the mountain required.</p>
-    <p><span class="stat">City dwellers are about 39% more likely to experience mood disorders like depression, and 21% more likely to have anxiety disorders, than people in rural areas.</span> A cat, a garden, or a quiet space won’t fix that, but they’re a good place to start.</p>
+    <p>Somewhere along the way, I started noticing where they like to be. Not on the busy boulevards, but in the green alleys, behind the community gardens, and on the quieter streets where the traffic fades and the plants take over. Cats are good at finding the calm corners of a city.</p>
 
-    <!-- What you can do here: the core action, as an instruction -->
-    <h2>What you can do here</h2>
-    <p>Find a cat near you and click it to meet them. Then switch on the green alleys, community gardens, water fountains and free air-conditioned places, and plan a wandering walk from one cat to the next. Maybe stop for water along the way.</p>
+    <p>This map is my way of sharing those corners. It's for any Montrealer who needs a little break from the noise and wants to wander their own neighbourhood a bit more slowly. Follow the cats, and you'll find the green spaces, the climbing vines, the backyard tomatoes, and all the small urban life that's easy to walk past.</p>
+
+    <!-- Sign-off: the closing line beside the pink cat-head icon from the landing page,
+         without the words, so it works like a stamp at the bottom of a letter.
+         alt="": the icon is decoration, so screen readers skip it. -->
+    <div class="signoff">
+      <p class="closing">You don't need a car or a day trip. You just need a walk.</p>
+      <img class="badge" src="icons/sasha_logo_crisp.png" alt="">
+    </div>
+
     <p><a href="map.html">Go to the map →</a></p>
 
     <p class="small">All data sources are listed under the <a href="map.html">map</a>.</p>

@@ -103,10 +103,11 @@ h1, h2 {
 .map-title {
   margin: 12px 0 4px;
   text-align: center;
-  font-size: 44px;
-  font-weight: 300;   /* light */
+  /* Same serif as the landing page title and the Author's note */
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-size: 52px;
+  font-weight: 400;   /* Instrument Serif only has a regular weight */
   line-height: 1.1;
-  letter-spacing: -0.02em;
   color: var(--accent);
 }
 
@@ -203,6 +204,52 @@ h1, h2 {
   color: var(--accent);
 }
 
+/* ---- Author's note (about.html) ----
+   Same serif and badge as the landing page, so the note feels personal
+   and clearly part of the same site. */
+.note {
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+/* Small spaced-out label above the title, like the landing page's "eyebrow" */
+.note .eyebrow {
+  margin: 24px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.note h1 {
+  font-family: var(--serif);
+  font-weight: 400;      /* Instrument Serif only has a regular weight */
+  font-size: 52px;
+  letter-spacing: 0;
+}
+
+/* Closing line + badge side by side */
+.note .signoff {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 36px 0 28px;
+}
+.note .closing {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.note .badge {
+  flex: 0 0 130px;
+  width: 130px;
+  height: auto;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.2));
+}
 /* Status line ("Loading cats…", then the number of cats) */
 #status {
   color: var(--muted);
@@ -543,6 +590,9 @@ h1, h2 {
 /* ---------- 9. Small phones: smaller title and narrower popups ---------- */
 @media (max-width: 500px) {
   .story h1, .map-title { font-size: 32px; }
+  .note h1 { font-size: 40px; }
+  .note .closing { font-size: 24px; }
+  .note .badge { flex-basis: 96px; width: 96px; }
   .site-header { padding: 10px 16px; }
   .site-nav a { padding: 6px 10px; font-size: 15px; }
   .leaflet-popup-content { width: 220px !important; }

@@ -45,7 +45,7 @@ montreal-catwalk/
     landing.js         landing page: picks the second photo and fills the row of 4 random cats
     landing/           web copies of the 13 landing photos (my film photos)
     map.html           map page: the words and the order they appear in
-    about.html         "About this map" page: who it's for, why it matters, how to use it
+    about.html         "Author's note" page: a personal note on why the map exists
     style.css          colours, fonts, layout and map size (shared by every page)
     app.js             loads each layer, draws it, builds the popups, plans the walks, My cats
     remember.js        saves My cats and the cats you've met in your browser (from class, Lab 9)
@@ -249,7 +249,7 @@ I removed the green alleys' distance-to-the-nearest-cat colours, and `ruelles_ca
 - **Take me there:** opens the walk as walking directions in Google Maps, plus a Street View button for the start.
 - **My cats:** save cats from a popup or the gallery and mark the ones you've met. The list stays saved in your browser, and a walk can be planned through the saved cats you haven't met yet.
 - **Gallery** (`gallery.html`): every cat photo, grouped by month, newest first, with a full-screen view and links to and from the map.
-- **About page** (`about.html`): who the map is for, why it matters and how to use it.
+- **Author's note** (`about.html`): a personal note on why the map exists and who it is for.
 
 **Still to do before the A4 presentation:** polishing and finalizing (from the November 25th consultation).
 
