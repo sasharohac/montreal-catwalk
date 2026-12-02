@@ -810,3 +810,27 @@ h1, h2 {
     box-sizing: border-box;
   }
 }
+
+
+/* ---------- Paw-print scrollbar (map page only: <html class="paw-scroll"> in map.html) ----------
+   The scrollbar handle is a trail of pink paw prints, stepping left, right, left... like a cat
+   walking down the page. Each paw is drawn in a small SVG (a pad + 4 toes) used as a repeating
+   background tile: one tile = two steps, one on the left and one on the right.
+   ::-webkit-scrollbar works in Chrome, Edge and Safari. Firefox can't put pictures in a scrollbar,
+   so it gets plain pink colours instead (the @supports block at the bottom). */
+.paw-scroll::-webkit-scrollbar {
+  width: 16px;
+}
+.paw-scroll::-webkit-scrollbar-track {
+  background: transparent;     /* no bar behind the paws: the page shows through */
+}
+.paw-scroll::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background-color: transparent;   /* just the paws, no box behind them */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='30' viewBox='0 0 16 30'%3E%3Cdefs%3E%3Cg id='p' fill='%23a8465f'%3E%3Cellipse cx='0' cy='1.8' rx='2.6' ry='2.1'/%3E%3Ccircle cx='-2.7' cy='-1.6' r='0.95'/%3E%3Ccircle cx='-0.95' cy='-3' r='0.95'/%3E%3Ccircle cx='0.95' cy='-3' r='0.95'/%3E%3Ccircle cx='2.7' cy='-1.6' r='0.95'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(5 8) rotate(-12)'/%3E%3Cuse href='%23p' transform='translate(11 23) rotate(12)'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .paw-scroll { scrollbar-color: var(--pink) transparent; }
+}

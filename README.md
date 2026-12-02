@@ -96,7 +96,7 @@ What I changed: each city dataset was cut down to the columns the popups show, w
 - The cats are my own sightings, so they cluster where I walk (Plateau and Mile End), not where cats actually are. cats are not statues. 
 - A pin marks where I saw a cat, not where it lives.
 
-## AI Disclosure
+## AI Disclosure for MVP
 - **Lane:** Blue  
 - To get where i got to today with my MVP,, I used Claude AI tool with Opus 5.5. It certainly guided me pretty heavily throughout this process, in all honesty, since I do not have a ton of experience with pyton, let alone with image metadata. I used it mainly at the beginning with converting my HEIC iphone images, extracting the metadata and with help displaying it on my map, since this is a bit of a different pipeline that we covered in class. From the beginning i could visualize the pipleine step by step, and used Claude in VS code to help me move from step to step, especially with what to prioritize, etc. An example of a question I asked claude : "How could I make the map zoom in to general cluster of all my cat points and not the whole island of Montreal...?". , it would spit out an answer and I would look it through, approve / deny it, run it , visualize how it looks in my map, and then adjust the code as fit. 
 
@@ -180,10 +180,6 @@ Test 3: *"My own spot…"** option. The reader types an address (looked up with 
 | 7. Mouse in my pocket | pass | Tab goes through every clickable button, including all of the cats and data points, which is useful. No changes needed. |
 | 8. Accessibility audit | pass | Lighthouse accessibility score: 100 (up from 96 on 10/21/26). |
 
-   ## November 10th Updated AI disclosure 
-   As of November 10th, before the testing session on Wednesday, my feature works (the suggested walks), however I think it's super important to mention that Claude majorly assisted me through this process. I performed vibe coding with Claude Opus 5.5 to finalize the suggested walks,  but in all honesty did not write most of hte lines and don't fully understand the coding logic behind the suggested walks / process. This is something I plan on educating myself about in the coming days, at it is not something we discussed in class. 
-
-
    ## Part 3: what I found, and one fix
    ![Water fountain marker after the fix: a dark blue droplet that stands out from the Bixi and STM icons](readme_images/fountain_after.png)
 
@@ -215,7 +211,7 @@ The Theme menu (cat walk / nature walk) is replaced by a **Stops to include** ch
 **Checks:** all 3 starts × 2, 3 and 5 km × 6 combinations of ticks (54 walks) drew a loop that passes every ticked kind, each planned in under 0.11 s. Métro Mont-Royal, 2 km, cats only: 2.2 km loop, 22 cats. Starts near the edge of the network: a 2 km walk with everything ticked says what it couldn't fit, and a 5 km walk from the same spot usually fits everything.
 
 ## Update: "Take me there" button
-I added a **Take me there** button under every walk's summary, so you can actually go on the walk (not very clear from the site itself, no need to reinvent the wheel, i think a link to google maps, an app everyone is comfortable with, suffices. It opens the loop as walking directions in Google Maps in a new tab, and on a phone that opens the Maps app with turn-by-turn directions. Next to it there's a **Start in Street View** button that opens Street View at the start of the walk, facing the way the walk sets off.
+I added a **Take me there** button under every walk's summary, so you can actually go on the walk (not very clear from the site itself, no need to reinvent the wheel, i think a link to google maps, an app everyone is comfortable with, suffices. It opens the loop as walking directions in Google Maps in a new tab, and on a phone that opens the Maps app with turn-by-turn directions. Next to it there's a **Start in Street View** button that opens Street View at the start of the walk, facing the way the walk sets off to be able to locate yourself for your starting point. 
 
 **How I did it:** no API key or new library, the buttons are just Google Maps links that `app.js` builds for each walk (section 12, line 1062).
 - `directionsUrl()` (line 1145) makes a Google Maps directions link (`google.com/maps/dir/?api=1`) with the start as both the origin and the destination, `travelmode=walking`, and points along the loop as waypoints.
@@ -224,14 +220,14 @@ I added a **Take me there** button under every walk's summary, so you can actual
 - The buttons are added in `drawWalk()` (line 602) and styled as two pink buttons in `style.css` (`.walk-go`). A small hint under them says Google may pick slightly different streets than the pink line.
 
 ## Update: green alleys in one colour
-I removed the green alleys' distance-to-the-nearest-cat colours, and `ruelles_cat_distance.ipynb` with them, because the gradient didn't add much to the map (see Leo's comment above). The alleys are now one green, loaded straight from `data/ruelles_vertes.geojson`, and the map key has a single "Green alleys" entry. The alley popup no longer shows the nearest cat or the cats within 500 m.
+I removed the green alleys' distance-to-the-nearest-cat colours, and `ruelles_cat_distance.ipynb` with them, because the gradient didn't add much to the map (see Leo's comment above). The alleys are now one green, loaded straight from `data/ruelles_vertes.geojson`, and the map key has a single "Green alleys" entry. The alley popup no longer shows the nearest cat or the cats within 500 m. I felt as though this wasn't **super** relevent to my project / end goal and kind of just cluttered my legend. 
 
 ## Made my map remember!!! 
 - Added a **My cats** list (using `remember.js`): you can save cats with "♡ Save to My cats" from a cat's popup or the gallery, and mark them as met. The list stays saved in your browser after a reload. Saved cats get a dark pink pin, and met cats a light pink one.
 - Walks can now aim for your own cats: tick Cats and choose "My cats" to plan a loop through the saved cats you haven't met yet. Each one the walk passes gets a pink ring on the map and is named in the summary.
 
 ## Consultation - November 25th 
-- consultation went well, main critiques from my professor was the suggestion of adding a landing page and pretty much just polishing / finalizing my map for the A4 presentation! 
+- consultation went well, main critiques from my professor was the suggestion of **adding a landing page** and pretty much just polishing / finalizing my map for the A4 presentation! 
 
 ## Lab November 27th 
 - focusing on adding a landing page 
@@ -249,9 +245,7 @@ I removed the green alleys' distance-to-the-nearest-cat colours, and `ruelles_ca
 - **Take me there:** opens the walk as walking directions in Google Maps, plus a Street View button for the start.
 - **My cats:** save cats from a popup or the gallery and mark the ones you've met. The list stays saved in your browser, and a walk can be planned through the saved cats you haven't met yet.
 - **Gallery** (`gallery.html`): every cat photo, grouped by month, newest first, with a full-screen view and links to and from the map.
-- **Author's note** (`about.html`): a personal note on why the map exists and who it is for.
-
-**Still to do before the A4 presentation:** polishing and finalizing (from the November 25th consultation).
+- **Author's note** (`about.html`): a personal note on why the map exists and who it is for. a link to my email if anyone want's to contact me / ask questions about my methodology! 
 
 **Known limitations**
 - Most cats are my own sightings, so they cluster where I walk (Plateau and Mile End), not where cats actually are, and a pin marks where a cat was seen, not where it lives.
@@ -259,3 +253,5 @@ I removed the green alleys' distance-to-the-nearest-cat colours, and `ruelles_ca
 - Google Maps picks its own streets between the walk's points, so "Take me there" can differ a little from the pink line.
 - My cats is saved in one browser only: it doesn't follow you to another device.
 
+## Updated AI disclosure for showcase (12/02/26)
+   As of December 02 2026, my project is ready for the show case! I am so content with how it's turned out. I must acknowledge and recognize, however, my use of AI as a crutch through out this project. I used **Claude code (Opus 5.5)** throughout the majorityof the project. Up until my MVP, i was able to mostly use the lab handouts and instructions given by the TA to get where I wanted to go, but post MVP, I would say I relied on Claude alot more. I used it mostly for things that were not discussed in the lab and wasn't sure on how to implement. The process looked like what we discussed in class, asking my agent a question, hearing what it suggests and going back and forth until I understand what it is trying to do, and I am pleased with the result. I feel comfortable with most of the code it's helped me with, the one aspect i feel the least comfortable with is the suggested walks. 
