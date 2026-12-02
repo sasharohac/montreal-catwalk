@@ -774,6 +774,30 @@ h1, h2 {
   cursor: pointer;
 }
 .walk-box .custom-row button:disabled { opacity: 0.5; cursor: wait; }
+
+/* Address suggestions under the box (app.js, section 11b). It sits in the page's flow (not
+   floating on top), so the walk box just grows a little and the list is never cut off. */
+.walk-box .suggestions {
+  list-style: none;
+  margin: 2px 0 4px;
+  padding: 0;
+  border: 1px solid #d8d4c8;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.walk-box .suggestions li {
+  padding: 6px 8px;
+  font-size: 0.9em;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.walk-box .suggestions li + li { border-top: 1px solid #eee9dd; }
+.walk-box .suggestions li:hover,
+.walk-box .suggestions li[aria-selected="true"] {
+  background: rgba(222, 136, 157, 0.18);   /* light pink, like the rest of the walk box */
+  color: var(--accent);
+}
 .walk-box .hint {
   margin: 0 0 6px;
   font-size: 0.85em;
@@ -811,6 +835,39 @@ h1, h2 {
   }
 }
 
+
+/* ---------- "Cat in trouble?" (map corner box + a line at the bottom of every page) ---------- */
+/* Map: a small pill in the bottom-right corner that opens into a box (built in app.js) */
+.help-box {
+  max-width: 240px;
+  padding: 6px 12px;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(31, 30, 26, 0.15);
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--text);
+}
+.help-box summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--accent);
+}
+.help-box[open] { padding-bottom: 10px; }
+.help-box p { margin: 8px 0 4px; }
+.help-box ul { margin: 0; padding-left: 18px; }
+.help-box li { margin: 3px 0; }
+.help-box a { color: var(--accent); }
+.help-box .hint { font-size: 13px; color: var(--muted); }
+
+/* Bottom of every page: one small centred line */
+.help-footer {
+  padding: 20px 16px 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.help-footer a { color: var(--accent); }
 
 /* ---------- Paw-print scrollbar (map page only: <html class="paw-scroll"> in map.html) ----------
    The scrollbar handle is a trail of pink paw prints, stepping left, right, left... like a cat

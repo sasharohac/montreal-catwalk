@@ -473,6 +473,27 @@ const WalkBox = L.Control.extend({
 });
 new WalkBox({ position: "bottomleft" }).addTo(map);
 
+// "Cat in trouble?" box in the bottom-right corner (the only free corner).
+// WHY: the map sends people looking for cats, so some will find one that is hurt, sick or lost.
+// This tells them what to do, with the SPCA's advice, its phone number and the Facebook group
+// where Montrealers post lost cats. <details> opens and closes on a click or Enter, with no extra code.
+// Links open in a new tab (rel="noopener": that tab can't control this page) so the map stays open.
+const helpBox = document.createElement("details");
+helpBox.className = "help-box";
+helpBox.innerHTML = `
+  <summary>🐾 Cat in trouble?</summary>
+  <p>See a cat that looks <strong>hurt, sick or lost</strong>?</p>
+  <ul>
+    <li><a href="https://www.spca.com/en/services/found-animals/found-cats/" target="_blank" rel="noopener">What to do: SPCA Montréal</a></li>
+    <li><a href="tel:+15147352711">Call the SPCA: 514 735-2711</a></li>
+    <li><a href="https://www.facebook.com/groups/chatsperdusmontreal/" target="_blank" rel="noopener">Lost cats in Montréal (Facebook group)</a></li>
+  </ul>
+  <p class="hint">A healthy cat with a clipped left ear is a neighbourhood community cat: it's fine, leave it be.</p>`;
+L.DomEvent.disableClickPropagation(helpBox);
+L.DomEvent.disableScrollPropagation(helpBox);
+const HelpBox = L.Control.extend({ onAdd: () => helpBox });
+new HelpBox({ position: "bottomright" }).addTo(map);
+
 // On a phone the open box would cover most of the map, so it starts folded into
 // just its title; tapping "Suggested cat walks" opens it and the ✕ folds it again. Opening it on a phone also folds
 // the layer switcher, so the two boxes never sit on top of each other.
@@ -1057,6 +1078,113 @@ map.on("click", (e) => {
   map.closePopup();   // tapping an alley or a dot also opens its popup: close it, the reader meant "start here"
   setCustomStart(e.latlng.lat, e.latlng.lng, null);
 });
+
+// ---------- 11b. Address suggestions while typing ("My own spot…") ----------
+// After 3 letters, and a short pause in typing, up to 5 matching addresses appear under the box.
+// Clicking one (or picking it with the arrow keys and Enter) starts the walk there straight away.
+// WHY PHOTON: Nominatim's rules don't allow search-as-you-type, so suggestions come from Photon,
+// a free search built for it, using the same OpenStreetMap data. Pressing Find still uses Nominatim.
+const SUGGEST_URL = "https://photon.komoot.io/api/";
+const SUGGEST_MIN_CHARS = 3;     // don't search for "4" or "ru"
+const SUGGEST_WAIT_MS = 300;     // wait until the reader pauses typing, so we don't send a search per letter
+const SUGGEST_BBOX = "-73.98,45.40,-73.47,45.71";   // the island of Montréal (west, south, east, north)
+const suggestList = document.getElementById("address-suggestions");
+let suggestTimer = null;
+let suggestNumber = 0;   // like planNumber: only the newest search's answer is shown
+let suggestions = [];    // [{ label, lat, lng }]
+let activeSuggestion = -1;
+
+// A readable address from Photon's answer, e.g. "4300 Rue Saint-Denis, Le Plateau-Mont-Royal"
+function suggestionLabel(p) {
+  const street = p.housenumber ? `${p.housenumber} ${p.street || ""}`.trim() : (p.name || p.street || "");
+  const area = p.district || p.locality || p.city || "";
+  return [street, area].filter(Boolean).join(", ");
+}
+
+function hideSuggestions() {
+  suggestions = [];
+  activeSuggestion = -1;
+  suggestList.hidden = true;
+  suggestList.innerHTML = "";
+  customAddress.setAttribute("aria-expanded", "false");
+  customAddress.removeAttribute("aria-activedescendant");
+}
+
+function showSuggestions() {
+  suggestList.innerHTML = "";
+  suggestions.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.id = `suggestion-${i}`;
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", i === activeSuggestion ? "true" : "false");
+    li.textContent = s.label;   // textContent, not innerHTML: the address is text from another site
+    // mousedown, not click: it fires before the box loses focus, so the list is still there
+    li.addEventListener("mousedown", (e) => { e.preventDefault(); pickSuggestion(i); });
+    suggestList.appendChild(li);
+  });
+  suggestList.hidden = suggestions.length === 0;
+  customAddress.setAttribute("aria-expanded", suggestions.length ? "true" : "false");
+  if (activeSuggestion >= 0) customAddress.setAttribute("aria-activedescendant", `suggestion-${activeSuggestion}`);
+  else customAddress.removeAttribute("aria-activedescendant");
+}
+
+function pickSuggestion(i) {
+  const s = suggestions[i];
+  customAddress.value = s.label;
+  hideSuggestions();
+  setCustomStart(s.lat, s.lng, s.label);
+}
+
+customAddress.addEventListener("input", () => {
+  clearTimeout(suggestTimer);
+  const text = customAddress.value.trim();
+  if (text.length < SUGGEST_MIN_CHARS) { suggestNumber++; hideSuggestions(); return; }
+  suggestTimer = setTimeout(() => {
+    const thisSearch = ++suggestNumber;
+    const params = new URLSearchParams({ q: text, limit: 5, lang: "en", bbox: SUGGEST_BBOX, lat: MONTREAL[0], lon: MONTREAL[1] });
+    fetch(`${SUGGEST_URL}?${params}`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((answer) => {
+        if (thisSearch !== suggestNumber) return;   // the reader kept typing: a newer search is on its way
+        const seen = new Set();
+        suggestions = answer.features
+          .map((f) => ({ label: suggestionLabel(f.properties), lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }))
+          .filter((s) => s.label && !seen.has(s.label) && seen.add(s.label));   // no blanks or repeats
+        activeSuggestion = -1;
+        showSuggestions();
+      })
+      .catch((err) => {
+        // Not a problem for the reader: Find still works, so just log it and show no list
+        console.error("The address suggestions (Photon) didn't answer.", err);
+        if (thisSearch === suggestNumber) hideSuggestions();
+      });
+  }, SUGGEST_WAIT_MS);
+});
+
+// Arrow keys move through the list, Enter picks the highlighted one, Escape closes it.
+// With nothing highlighted, Enter does what it always did: Find (Nominatim).
+customAddress.addEventListener("keydown", (e) => {
+  if (suggestList.hidden) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    // -1 means "nothing highlighted" (back in the typed text); going past either end wraps around
+    if (e.key === "ArrowDown") activeSuggestion = activeSuggestion + 1 < suggestions.length ? activeSuggestion + 1 : -1;
+    else activeSuggestion = activeSuggestion - 1 >= -1 ? activeSuggestion - 1 : suggestions.length - 1;
+    showSuggestions();
+  } else if (e.key === "Enter" && activeSuggestion >= 0) {
+    e.preventDefault();   // stop the form's own submit (Find)
+    pickSuggestion(activeSuggestion);
+  } else if (e.key === "Escape") {
+    hideSuggestions();
+  }
+});
+
+// Close the list when the box loses focus, or when Find is pressed
+customAddress.addEventListener("blur", hideSuggestions);
+walkForm.addEventListener("submit", () => { clearTimeout(suggestTimer); suggestNumber++; hideSuggestions(); });
 
 
 // ---------- 12. "Take me there": the walk in Google Maps ----------

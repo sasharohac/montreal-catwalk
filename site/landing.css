@@ -372,3 +372,6 @@ body.landing {
   .why-text { padding: 40px 20px; }
   .why-photo { min-height: 320px; }
 }
+
+/* "Cat in trouble?" line under the footer links (the same line as at the bottom of the other pages) */
+.landing-footer .help-line { margin: 10px 0 0; }

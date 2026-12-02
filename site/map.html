@@ -71,13 +71,19 @@
           <!-- Plans a walk from an address or a tapped spot (app.js section 11) -->
           <option value="custom">My own spot…</option>
         </select>
-        <!-- Only shown when "My own spot…" is chosen. Enter or Find looks up the address. -->
+        <!-- Only shown when "My own spot…" is chosen. Enter or Find looks up the address.
+             While typing, up to 5 matching addresses appear under the box (app.js, section 11b).
+             role="combobox" + aria-*: screen readers announce it as a box with a list of
+             suggestions, and which one is highlighted with the arrow keys.
+             autocomplete="off": the browser's own saved addresses would cover our list. -->
         <div id="custom-start" hidden>
           <label for="custom-address">Your starting point</label>
           <div class="custom-row">
-            <input id="custom-address" type="text" placeholder="e.g. 4300 rue Saint-Denis" autocomplete="street-address">
+            <input id="custom-address" type="text" placeholder="e.g. 4300 rue Saint-Denis" autocomplete="off"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-suggestions">
             <button id="custom-find" type="submit">Find</button>
           </div>
+          <ul id="address-suggestions" class="suggestions" role="listbox" aria-label="Suggested addresses" hidden></ul>
           <p class="hint">or tap the map where you want to start.</p>
         </div>
         <label for="walk-km">Length</label>
@@ -138,12 +144,15 @@
           <li><a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-fontaines-a-boire-eau-exterieures">Fontaines à boire extérieures (outdoor drinking fountains)</a>, Ville de Montréal, CC BY 4.0, accessed 30 September 2026.</li>
           <li><a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-lieux-publics-climatises">Lieux publics climatisés (air-conditioned public places)</a>, Ville de Montréal, CC BY 4.0, accessed 30 September 2026.</li>
           <li>Base map and walking network: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL</a>.</li>
-          <li>Address search for "My own spot" walks: <a href="https://nominatim.org/">Nominatim</a>, using OpenStreetMap data.</li>
+          <li>Address search for "My own spot" walks: <a href="https://nominatim.org/">Nominatim</a>, and address suggestions while typing: <a href="https://photon.komoot.io/">Photon</a> by komoot, both using OpenStreetMap data.</li>
           <li>Cat paw animation on the gallery page: <a href="https://tenor.com/view/whitepaw-cute-paws-paw-white-gif-9808874833446807951">White paw GIF</a>, via Tenor, accessed 21 October 2026.</li>
         </ul>
       </section>
     </div>
   </main>
+
+  <!-- "Cat in trouble?" line, the same on every page (style in style.css) -->
+  <footer class="help-footer">Cat in trouble? If a cat looks hurt or lost, see <a href="https://www.spca.com/en/services/found-animals/found-cats/" target="_blank" rel="noopener">what to do (SPCA Montréal)</a> or check <a href="https://www.facebook.com/groups/chatsperdusmontreal/" target="_blank" rel="noopener">lost cats in Montréal</a> on Facebook.</footer>
 
   <!-- Scripts last, so everything above already exists when they run:
        first Leaflet (gives us the L. functions), then our own map code -->
