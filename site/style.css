@@ -250,6 +250,20 @@ h1, h2 {
   transform: rotate(6deg);
   filter: drop-shadow(0 6px 14px rgba(0,0,0,0.2));
 }
+/* "Contact the author" button at the bottom of the note: a pink pill like the landing page buttons */
+.note a.contact {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.note a.contact:hover { opacity: 0.85; }
+
 /* Status line ("Loading cats…", then the number of cats) */
 #status {
   color: var(--muted);
